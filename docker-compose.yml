@@ -1,0 +1,25 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+#  worker:
+#    build: .
+#    command: rq worker
+#    depends_on:
+#      - redis
+#    environment:
+#      - REDIS_URL=redis://redis:6379
+#    volumes:
+#      - .:/app
+
+  streams-producer:
+    build: .
+    command: python streams_producer.py
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - .:/app
